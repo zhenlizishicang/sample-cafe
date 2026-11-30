@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>りこちゃん家 |赤ちゃん連れも、ゆっくりできるカフェ</title>
+<meta name="description" content="キッズスペース・キッズメニュー・授乳室・おむつ替え場所・駐車場完備。子連れで気兼ねなく過ごせるカフェです。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* ===== 配色(ここを書き換えると全体が変わります) ===== */
+:root{
+  --green-bg:#EEF6EA;      /* 全体:パステルグリーン */
+  --green-soft:#D4E9CC;
+  --green-line:#5E9A59;
+  --green-text:#4F7A4B;
+  --red:#AD4E4B;           /* 目立たせたい所:くすんだ赤 */
+  --red-dark:#8F3E3B;
+  --blue-bg:#DCEBF7;       /* 子供に関すること:パステルブルー */
+  --blue-icon:#3E6E99;
+  --ink:#2F3B2E;
+  --ink-sub:#43523F;
+  --white:#FFFFFF;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--green-bg);
+  color:var(--ink);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+  font-size:16px;
+  line-height:1.8;
+  padding-bottom:84px; /* 画面下のボタンと重ならないように */
+}
+img,svg{max-width:100%}
+a{color:var(--green-text)}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+section{padding:40px 0 8px;scroll-margin-top:60px}
+h2{font-size:28px;line-height:1.35;font-weight:900;margin-bottom:8px}
+h2 small{display:block;font-size:13px;font-weight:500;color:var(--green-text);letter-spacing:.08em}
+.lead{color:var(--ink-sub);font-size:14px;margin-bottom:18px}
+
+/* ===== 見本の帯 ===== */
+.sample-banner{background:var(--white);color:var(--red-dark);font-size:13px;font-weight:700;line-height:1.6;text-align:center;padding:8px 16px;border-bottom:2px solid var(--red)}
+
+/* ===== ヘッダー ===== */
+.header{position:static;z-index:10;background:var(--green-bg);border-bottom:1px solid var(--green-soft)}
+.header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding-top:10px}
+.logo{font-size:36px;font-weight:900;line-height:1.3;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:6px;overflow-x:auto;width:100%;padding:4px 0 6px}
+ruby rt{font-size:.4em;font-weight:700;letter-spacing:.05em}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:22px}
+.nav a:hover{background:var(--green-soft)}
+
+/* ===== 写真の場所(画像に差し替える) ===== */
+.photo{
+  border-radius:28px;background:var(--green-soft);color:#3F5A3C;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  text-align:center;padding:16px;font-size:13px;line-height:1.5;
+  aspect-ratio:16/10;overflow:hidden;
+}
+.photo svg{width:32px;height:32px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.blue{background:var(--blue-bg);color:var(--blue-icon)}
+
+/* ===== 1. 最初の画面 ===== */
+.hero{padding-top:16px}
+.hero h1{font-size:26px;line-height:1.4;margin:18px 0 6px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.info{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--white);border-radius:24px;padding:10px 10px 10px 18px;margin-top:16px;font-size:14px;line-height:1.7}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;padding:0 20px;border-radius:26px;
+  font-family:inherit;font-size:15px;font-weight:700;text-decoration:none;text-align:center;
+  border:1.5px solid var(--green-line);background:var(--white);color:var(--ink);
+}
+.btn:hover{background:var(--green-bg)}
+.btn svg{width:18px;height:18px;color:var(--green-text)}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--white)}
+.btn.red:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn.small{min-height:44px;padding:0 16px;font-size:13px;flex-shrink:0}
+
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.icon{background:var(--blue-bg);border-radius:20px;padding:14px 4px 12px;text-align:center;font-size:12px;font-weight:700;line-height:1.35}
+.icon.green{background:var(--white)}
+.icon svg{width:32px;height:32px;display:block;margin:0 auto 6px;color:var(--blue-icon)}
+.icon.green svg{color:var(--green-text)}
+
+/* ===== カード ===== */
+.cards{display:grid;gap:16px}
+.card{background:var(--white);border-radius:28px;padding:14px 14px 18px}
+.card .photo{border-radius:20px;margin-bottom:12px}
+.card h3{font-size:17px;line-height:1.5;display:flex;align-items:center;gap:8px}
+.card h3 svg{width:26px;height:26px;flex-shrink:0;color:var(--blue-icon)}
+.card p{font-size:14px;color:var(--ink-sub);margin-top:4px}
+.card.kids{background:var(--blue-bg)}
+.card.kids .photo{background:var(--white);color:var(--blue-icon)}
+
+/* ===== メニュー ===== */
+.menu-block{background:var(--white);border-radius:28px;padding:18px 18px 8px;margin-bottom:16px}
+.menu-block.kids{background:var(--blue-bg)}
+.menu-block h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.menu-block.kids h3{color:var(--blue-icon)}
+.menu-block h3 svg{width:24px;height:24px}
+.menu-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px dashed var(--green-line);font-size:15px}
+.menu-list li:first-child{border-top:0}
+.menu-block.kids .menu-list li{border-top-color:var(--blue-icon)}
+.menu-list .price{white-space:nowrap;font-weight:700}
+.note{font-size:12px;color:var(--ink-sub);padding:6px 0 12px}
+
+/* ===== アクセス ===== */
+.access{background:var(--white);border-radius:28px;padding:18px}
+.access dl{display:grid;grid-template-columns:7em 1fr;gap:10px 8px;font-size:14px;margin-top:16px}
+.access dt{font-weight:700;color:var(--green-text)}
+.map{margin-top:12px;aspect-ratio:4/3;border-radius:20px;overflow:hidden}
+.map iframe{width:100%;height:100%;border:0}
+
+/* ===== 次の一歩 ===== */
+.step{background:var(--white);border-radius:28px;padding:20px;margin-bottom:16px}
+.step h3{font-size:17px;line-height:1.5}
+.step p{font-size:14px;color:var(--ink-sub);margin:4px 0 14px}
+.step .btn{width:100%}
+.events li{background:var(--green-bg);border-radius:20px;padding:12px 16px;margin-top:10px;font-size:14px}
+.events .date{display:inline-block;background:var(--blue-bg);color:var(--blue-icon);font-weight:700;font-size:12px;border-radius:12px;padding:0 10px;margin-right:6px}
+
+/* ===== フッター ===== */
+footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var(--ink-sub);background:var(--green-soft);border-radius:28px 28px 0 0}
+
+/* ===== 画面下に固定するボタン ===== */
+.fixed{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--white);border-radius:28px 28px 0 0;
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -2px 12px rgba(47,59,46,.10);
+}
+.fixed .inner{max-width:720px;margin:0 auto;display:flex;gap:10px}
+.fixed .btn{flex:1;min-height:52px;border-radius:26px}
+
+@media (min-width:640px){
+  .header{position:sticky;top:0}
+  .header .wrap{flex-wrap:nowrap;padding-top:0;min-height:76px}
+  .logo{white-space:nowrap}
+  .nav{width:auto;margin-left:auto}
+  .icons{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- アイコン(自作)。下の各所で <use href="#..."> として呼び出しています -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-image" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="20" rx="6"/><circle cx="11" cy="13" r="2.5"/><path d="M4 22l7-6 6 5 4-3 7 6"/></symbol>
+    <symbol id="i-kids" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="18" width="11" height="9" rx="3"/><rect x="18" y="18" width="11" height="9" rx="3"/><circle cx="16" cy="9" r="5"/></symbol>
+    <symbol id="i-kidsmenu" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5.5"/></symbol>
+    <symbol id="i-stroller" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4l3 12h14"/><path d="M9.5 13h15.5a11 11 0 0 0-11-8.5"/><circle cx="12" cy="25" r="2.5"/><circle cx="23" cy="25" r="2.5"/></symbol>
+    <symbol id="i-nursing" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="12" height="16" rx="4"/><path d="M13 12V9h6v3"/><path d="M16 5v4"/><path d="M10 19h4M10 23h4"/></symbol>
+    <symbol id="i-diaper" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="19" width="26" height="7" rx="3.5"/><circle cx="9" cy="12" r="3.5"/><path d="M14 13h9"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="22" height="22" rx="8"/><path d="M12 23V9h5a4.5 4.5 0 0 1 0 9h-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="sample-banner">これは見本のページです。実在のお店ではありません。</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="りこちゃん家">りこちゃん<ruby>家<rp>(</rp><rt>ち</rt><rp>)</rp></ruby></a>
+    <nav class="nav" aria-label="ページ内メニュー">
+      <a href="#safe">設備</a>
+      <a href="#inside">店内</a>
+      <a href="#menu">メニュー</a>
+      <a href="#access">アクセス</a>
+      <a href="#next">イベント情報</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ① 最初の画面 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="photo">
+        <!-- 写真を入れるとき: この中身を <img src="hero.jpg" alt="席とキッズスペースが見える店内の写真"> に差し替え -->
+        <svg aria-hidden="true"><use href="#i-image"/></svg>
+        <div>写真:席とキッズスペースが<br>見える1枚</div>
+      </div>
+
+      <h1 id="hero-title"><em>赤ちゃん連れも、</em><br>ゆっくりできるカフェ</h1>
+      <p class="lead" style="margin-bottom:0">子連れの休日に、気兼ねなく立ち寄れるお店です。</p>
+
+      <div class="info">
+        <div>
+          <div>営業 9:00〜17:00</div>
+          <div>定休日 毎週火曜日</div>
+        </div>
+        <a class="btn small" href="#access">
+          <svg aria-hidden="true"><use href="#i-pin"/></svg>地図を見る
+        </a>
+      </div>
+
+      <ul class="icons" aria-label="設備">
+        <li class="icon"><svg aria-hidden="true"><use href="#i-kids"/></svg>キッズ<br>スペース</li>
+        <li class="icon"><svg aria-hidden="true"><use href="#i-kidsmenu"/></svg>キッズ<br>メニュー</li>
+        <li class="icon"><svg aria-hidden="true"><use href="#i-stroller"/></svg>ベビーカー<br>OK</li>
+        <li class="icon"><svg aria-hidden="true"><use href="#i-nursing"/></svg>授乳室<br>あり</li>
+        <li class="icon"><svg aria-hidden="true"><use href="#i-diaper"/></svg>おむつ替え<br>場所あり</li>
+        <li class="icon green"><svg aria-hidden="true"><use href="#i-parking"/></svg>駐車場<br>無料</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ② ファミリー向け設備 -->
+  <section id="safe" aria-labelledby="safe-title">
+    <div class="wrap">
+      <h2 id="safe-title"><small>FACILITIES</small>ファミリー向け設備</h2>
+      <p class="lead">来る前に気になることを、写真つきでお伝えします。</p>
+
+      <div class="cards">
+        <article class="card kids">
+          <div class="photo"><svg aria-hidden="true"><use href="#i-image"/></svg><div>写真:キッズスペース</div></div>
+          <h3><svg aria-hidden="true"><use href="#i-kids"/></svg>キッズスペース</h3>
+          <p>約8畳のスペースです。対象年齢は12歳までで、おもちゃがあります。席から見える位置にあります。</p>
+        </article>
+
+        <article class="card kids">
+          <div class="photo"><svg aria-hidden="true"><use href="#i-image"/></svg><div>写真:キッズメニュー</div></div>
+          <h3><svg aria-hidden="true"><use href="#i-kidsmenu"/></svg>キッズメニュー</h3>
+          <p>チャイルドチェアと前掛けがあります。ゼリーとジュースが付きます。アレルギー対応はメニューによって異なります。くわしくは「メニュー」をご覧ください。</p>
+        </article>
+
+        <article class="card kids">
+          <div class="photo"><svg aria-hidden="true"><use href="#i-image"/></svg><div>写真:入口と通路</div></div>
+          <h3><svg aria-hidden="true"><use href="#i-stroller"/></svg>ベビーカーのまま入れます</h3>
+          <p>入口に段差はありません。ベビーカーを押したまま、ほかのお客さまとすれ違えます。ベビーカーは入口を入って右手側に置けます。</p>
+        </article>
+
+        <article class="card kids">
+          <div class="photo"><svg aria-hidden="true"><use href="#i-image"/></svg><div>写真:授乳室</div></div>
+          <h3><svg aria-hidden="true"><use href="#i-nursing"/></svg>授乳室</h3>
+          <p>ベビーカー置き場の左隣にあります。声をかけなくても、自由にお使いいただけます。</p>
+        </article>
+
+        <article class="card kids">
+          <div class="photo"><svg aria-hidden="true"><use href="#i-image"/></svg><div>写真:おむつ替え場所</div></div>
+          <h3><svg aria-hidden="true"><use href="#i-diaper"/></svg>おむつ替え場所</h3>
+          <p>ベビーカー置き場の左隣にあります。おむつ用のゴミ箱もあります。</p>
+        </article>
+
+        <article class="card">
+          <div class="photo"><svg aria-hidden="true"><use href="#i-image"/></svg><div>写真:駐車場</div></div>
+          <h3><svg aria-hidden="true" style="color:var(--green-text)"><use href="#i-parking"/></svg>駐車場は無料です</h3>
+          <p>6台とめられます。駐車場はお店の裏です。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 店内の様子 -->
+  <section id="inside" aria-labelledby="inside-title">
+    <div class="wrap">
+      <h2 id="inside-title"><small>INSIDE</small>店内の様子</h2>
+      <p class="lead">席とキッズスペースの位置がわかります。</p>
+      <div class="photo blue">
+        <svg aria-hidden="true"><use href="#i-image"/></svg>
+        <div>写真:席とキッズスペースの位置関係が<br>わかる1枚(上から or 広角)</div>
+      </div>
+      <p class="lead" style="margin-top:12px">座敷が4つ、テーブル席が2つあります。チャイルドチェアは、テーブル席用も座敷用もご用意しています。</p>
+    </div>
+  </section>
+
+  <!-- ④ メニュー -->
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <h2 id="menu-title"><small>MENU</small>メニュー</h2>
+      <p class="lead">ドリンクとフード、そしてお子さま向けのメニューです。</p>
+
+      <div class="menu-block">
+        <h3>ドリンク</h3>
+        <ul class="menu-list">
+          <li><span>コーヒー</span><span class="price">税込600円</span></li>
+          <li><span>紅茶</span><span class="price">税込600円</span></li>
+          <li><span>フルーツジュース</span><span class="price">税込400円</span></li>
+        </ul>
+      </div>
+
+      <div class="menu-block">
+        <h3>フード・スイーツ</h3>
+        <ul class="menu-list">
+          <li><span>ナポリタン</span><span class="price">税込1000円</span></li>
+          <li><span>オムライス</span><span class="price">税込1000円</span></li>
+          <li><span>フルーツタルト</span><span class="price">税込600円</span></li>
+        </ul>
+      </div>
+
+      <div class="menu-block kids">
+        <h3><svg aria-hidden="true"><use href="#i-kidsmenu"/></svg>キッズメニュー</h3>
+        <ul class="menu-list">
+          <li><span>わんぱくプレート</span><span class="price">税込1000円</span></li>
+          <li><span>わんぱくカレー</span><span class="price">税込800円</span></li>
+          <li><span>わんぱくオムライス</span><span class="price">税込800円</span></li>
+        </ul>
+        <p class="note">小麦・卵・牛乳・ピーナッツのアレルギー対応は、メニューによって異なります。ご注文の前に、スタッフにお声がけください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ アクセス・営業時間 -->
+  <section id="access" aria-labelledby="access-title">
+    <div class="wrap">
+      <h2 id="access-title"><small>ACCESS</small>アクセス・営業時間</h2>
+      <div class="access">
+        <div class="map">
+          <iframe title="りこちゃん家の地図" src="https://www.google.com/maps?q=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E6%9D%BE%E6%B1%9F%E5%B8%82%E6%9D%B1%E5%87%BA%E9%9B%B2%E7%94%BA%E6%8F%96%E5%B1%8B&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <dl>
+          <dt>住所</dt><dd>島根県松江市東出雲町揖屋(見本のため番地は非表示)</dd>
+          <dt>行き方</dt><dd>揖屋駅から徒歩15分</dd>
+          <dt>駐車場</dt><dd>無料・6台</dd>
+          <dt>営業時間</dt><dd>9:00〜17:00</dd>
+          <dt>定休日</dt><dd>毎週火曜日</dd>
+        </dl>
+        <p style="margin-top:16px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E6%9D%BE%E6%B1%9F%E5%B8%82%E6%9D%B1%E5%87%BA%E9%9B%B2%E7%94%BA%E6%8F%96%E5%B1%8B" target="_blank" rel="noopener" style="width:100%">
+          <svg aria-hidden="true"><use href="#i-pin"/></svg>地図アプリで開く</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ イベント情報(予約・LINE・イベント) -->
+  <section id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 id="next-title"><small>EVENTS</small>イベント情報</h2>
+      <p class="lead">イベントのお知らせと、ご予約・LINEのご案内です。</p>
+
+      <div class="step">
+        <h3>予約する</h3>
+        <p>お子さま連れでご予約いただけます。席やキッズスペースのご希望もお伝えください。</p>
+        <p style="font-size:20px;font-weight:700;color:var(--ink);margin:0 0 4px">電話 <a href="tel:0852000000" style="color:inherit">0852-00-0000</a></p>
+        <p style="margin:0 0 14px">お電話は営業時間内(9:00〜17:00)のみ受け付けています。</p>
+        <a class="btn red" href="tel:0852000000">予約する(電話)</a>
+      </div>
+
+      <div class="step">
+        <h3>LINEで友だち追加</h3>
+        <p>登録すると、イベントのお知らせと、混雑しにくい時間帯が届きます。</p>
+        <!-- LINEのURLができたら、下の <button …>…</button> を <a class="btn" href="URL">LINEで友だち追加</a> に差し替え -->
+        <button type="button" class="btn">LINEで友だち追加</button>
+      </div>
+
+      <div class="step">
+        <h3>直近のイベント</h3>
+        <p>親子で参加できるイベントを優先してお知らせします。</p>
+        <ul class="events">
+          <li><span class="date">[月/日]</span>[イベント名]</li>
+          <li><span class="date">[月/日]</span>[イベント名]</li>
+          <li><span class="date">[月/日]</span>[イベント名]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="font-weight:700;font-size:14px;margin-bottom:4px">りこちゃん<ruby>家<rp>(</rp><rt>ち</rt><rp>)</rp></ruby></div>
+    <div>島根県松江市東出雲町揖屋(見本のため番地は非表示)</div>
+    <div style="margin-top:8px">&copy; りこちゃん家</div>
+  </div>
+</footer>
+
+<!-- 画面の下に固定する予約・LINEボタン -->
+<div class="fixed">
+  <div class="inner">
+    <a class="btn red" href="tel:0852000000">予約する(電話)</a>
+    <!-- LINEのURLができたら、下の <button …>…</button> を <a class="btn" href="URL">LINEで友だち追加</a> に差し替え -->
+    <button type="button" class="btn">LINEで友だち追加</button>
+  </div>
+</div>
+
+</body>
+</html>
