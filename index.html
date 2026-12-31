@@ -31,7 +31,8 @@
   --red-dark:#0A6FB5;      /* 青空の色(文字用のこい色) */
   --blue-bg:#FFFFFF;       /* 子供に関すること:背景は白 */
   --sky:#1A78C2;           /* 子供に関すること:枠線は青空の色 */
-  --blue-icon:#6F4E37;      /* 子供まわりのアイコン:コーヒーブラウン */
+  --blue-icon:#1A78C2;      /* 子供まわりのアイコン:青 */
+  --page-bg:#F3E8DA;        /* 全体の背景:うすいミルクティー色 */
   --milk-tea-deep:#8F6A4A; /* ミルクティー色(文字用のこい色) */
   --yellow:#FBE57F;        /* ミモザのイエロー(小さなアクセント) */
   --ink:#000000;           /* 文字:黒 */
@@ -43,7 +44,9 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:var(--green-bg);
+  /* ミモザの模様(白い部分は背景色にとけ込む) */
+  background:var(--page-bg) url("images/bg-mimosa-light.jpg") repeat 0 0 / 1100px auto;
+  background-blend-mode:multiply;
   color:var(--ink);
   font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
   font-size:16px;
@@ -135,7 +138,7 @@ ruby rt{font-size:.4em;font-weight:700;letter-spacing:.05em}
 .btn.small{min-height:44px;padding:0 16px;font-size:13px;flex-shrink:0}
 
 .icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.icons-frame{width:calc(100% - 32px);max-width:1090px;margin:16px auto 0;padding:16px;background:var(--sky);border-radius:28px}
+.icons-frame{width:calc(100% - 32px);max-width:1090px;margin:16px auto 0;padding:16px;background:var(--green-bg);border-radius:28px}
 .icons-frame .icons{margin-top:0}
 .icons-frame .icon,.icons-frame .icon.green{border-color:transparent;background-clip:padding-box}
 .icon{background:var(--blue-bg);border:2px solid var(--sky);border-radius:20px;padding:14px 4px 12px;text-align:center;font-size:10px;font-weight:700;line-height:1.35}
@@ -144,20 +147,27 @@ ruby rt{font-size:.4em;font-weight:700;letter-spacing:.05em}
 .icon.green svg{color:var(--green-text)}
 
 /* ===== カード ===== */
-.cards{display:grid;gap:16px}
-.card{background:var(--white);border-radius:28px;padding:14px 14px 18px;overflow:hidden}
-.card .photo{border-radius:0;margin:-14px -14px 14px}
+.cards{display:grid;gap:24px}
+.card{background:var(--white);border-radius:28px;padding:20px 20px 24px;overflow:hidden}
+.card .photo{border-radius:0;margin:-20px -20px 18px}
 .card h3{font-size:17px;line-height:1.5;display:flex;align-items:center;gap:8px}
 .card h3 svg{width:26px;height:26px;flex-shrink:0;color:var(--blue-icon)}
 .card p{font-size:14px;color:var(--ink-sub);margin-top:4px}
 .card.kids{background:var(--blue-bg)}
 .card.kids .photo{background:var(--white);color:var(--milk-tea-deep)}
 
+/* ===== カードの列(スマホ1列/タブレット・パソコン2列) ===== */
+.cols{display:grid;gap:24px}
+.cols>.menu-block,.cols>.step{margin-bottom:0}
+@media (min-width:640px){
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols>.menu-block.kids,.cols>.step.wide{grid-column:1/-1}
+}
 /* ===== メニュー ===== */
-.menu-block{background:var(--white);border-radius:28px;padding:18px 18px 8px;margin-bottom:16px}
-.menu-block.kids{background:var(--blue-bg);border:2px solid var(--sky)}
+.menu-block{background:var(--white);border-radius:28px;padding:24px 24px 12px;margin-bottom:24px}
+.menu-block.kids{background:var(--blue-bg);border:4px solid var(--sky)}
 .menu-block h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.menu-block.kids h3{color:var(--milk-tea-deep)}
+.menu-block.kids h3{color:#1A78C2}
 .menu-block h3 svg{width:24px;height:24px}
 .menu-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px dashed var(--green-line);font-size:15px}
 .menu-list li:first-child{border-top:0}
@@ -166,14 +176,14 @@ ruby rt{font-size:.4em;font-weight:700;letter-spacing:.05em}
 .note{font-size:12px;color:var(--ink-sub);padding:6px 0 12px}
 
 /* ===== アクセス ===== */
-.access{background:var(--white);border-radius:28px;padding:18px}
+.access{background:var(--white);border-radius:28px;padding:24px}
 .access dl{display:grid;grid-template-columns:7em 1fr;gap:10px 8px;font-size:14px;margin-top:16px}
 .access dt{font-weight:700;color:var(--green-text)}
 .map{margin-top:12px;aspect-ratio:4/3;border-radius:20px;overflow:hidden}
 .map iframe{width:100%;height:100%;border:0}
 
 /* ===== 次の一歩 ===== */
-.step{background:var(--white);border-radius:28px;padding:20px;margin-bottom:16px}
+.step{background:var(--white);border-radius:28px;padding:26px;margin-bottom:24px}
 .step h3{font-size:17px;line-height:1.5}
 .step p{font-size:14px;color:var(--ink-sub);margin:4px 0 14px}
 .step .btn{width:100%}
@@ -183,15 +193,15 @@ ruby rt{font-size:.4em;font-weight:700;letter-spacing:.05em}
 /* ===== セクションごとの実線の枠 ===== */
 #safe,#inside,#menu,#access,#next{padding-top:20px}
 #safe .wrap,#inside .wrap,#menu .wrap,#access .wrap,#next .wrap{
-  width:calc(100% - 32px);max-width:1090px;padding:28px 20px 28px;border:2px solid var(--blue-icon);border-radius:28px;
+  width:calc(100% - 32px);max-width:1090px;padding:32px 24px 32px;border:2px solid var(--blue-icon);border-radius:28px;
 }
 #safe .wrap,#inside .wrap,#menu .wrap,#access .wrap,#next .wrap{background:var(--green-soft);border-color:var(--green-line)}
-#safe .wrap,#inside .wrap,#menu .wrap,#access .wrap,#next .wrap{background:var(--green-bg)}
-/* 青い枠の中:カードは白 */
+#safe .wrap,#inside .wrap,#menu .wrap,#access .wrap,#next .wrap{background:var(--white);border-color:var(--page-bg)}  /* セクションは白。枠線の色=全体の背景色 */
+/* 白いセクションの中:カードはミモザイエロー */
 #safe .card,#safe .card.kids{background:var(--green-bg)}
 #safe .card .photo,#safe .card.kids .photo{background:var(--green-soft);color:#000000}
 #safe .card .photo.has-img{background:var(--white)}
-#inside .photo.blue{background:var(--white)}
+#inside .photo.blue{background:var(--green-soft)}
 /* 白い枠の中:中のカードは細い線で区切る */
 #menu .menu-block:not(.kids),#access .access,#next .step{border:0;background:var(--green-bg)}
 #next .events li{background:var(--white)}
@@ -219,7 +229,7 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
   .nav{width:auto;margin-left:auto}
   .icons{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
   .icons-frame{padding:20px 24px}
-  .info{font-size:16px;padding:12px 14px 12px 28px}
+            .info{font-size:16px;padding:12px 14px 12px 28px}
   .info>div:first-child{display:flex;flex-wrap:wrap;gap:0 32px}  /* 営業・定休日を1列に */
   .hero h1{font-size:32px}
   .hero-copy{left:7%;right:auto;top:93%;bottom:auto;max-width:92%;background:rgba(255,255,255,.8);border-radius:20px;padding:16px 28px 16px}
@@ -231,7 +241,7 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
   .cards{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center}  /* タブレット:2列 */
   #inside .photo{aspect-ratio:21/9}
   .map{aspect-ratio:21/9}
-  #safe .wrap,#inside .wrap,#menu .wrap,#access .wrap,#next .wrap{padding:36px 32px 36px}
+  #safe .wrap,#inside .wrap,#menu .wrap,#access .wrap,#next .wrap{padding:44px 36px 44px}
 }
 @media (min-width:1120px){
   .info{font-size:19px}
@@ -265,7 +275,7 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
   .header{top:0;width:100%;max-width:none;margin:0;padding:16px 16px 8px;box-sizing:border-box;background:transparent;border:0;border-radius:0;pointer-events:none}
   .header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0;min-height:80px}
   .logo,.nav,.header-actions{pointer-events:auto}
-  .logo{justify-self:start;margin-left:-12px;padding:0 12px;background:var(--green-bg);border-radius:32px}
+  .logo{justify-self:start;margin-left:-12px;padding:0 12px;background:var(--page-bg);border-radius:32px}
   .nav{justify-self:center;width:auto;margin:0;padding:0 24px;min-height:80px;gap:8px;align-items:center;justify-content:center;overflow:visible;background:var(--white);border-radius:64px}
   .nav a{padding:0 10px}
   .header-actions{justify-self:end;display:flex;gap:0;align-items:center}
@@ -435,6 +445,7 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
       <h2 id="menu-title"><small>MENU</small>メニュー</h2>
       <p class="lead">ドリンクとフード、そしてお子さま向けのメニューです。</p>
 
+      <div class="cols">
       <div class="menu-block">
         <h3>ドリンク</h3>
         <ul class="menu-list">
@@ -461,6 +472,7 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
           <li><span>わんぱくオムライス</span><span class="price">税込800円</span></li>
         </ul>
         <p class="note">小麦・卵・牛乳・ピーナッツのアレルギー対応は、メニューによって異なります。ご注文の前に、スタッフにお声がけください。</p>
+      </div>
       </div>
     </div>
   </section>
@@ -492,6 +504,7 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
       <h2 id="next-title"><small>EVENTS</small>イベント情報</h2>
       <p class="lead">イベントのお知らせと、ご予約・LINEのご案内です。</p>
 
+      <div class="cols">
       <div class="step">
         <h3>予約する</h3>
         <p>お子さま連れでご予約いただけます。席やキッズスペースのご希望もお伝えください。</p>
@@ -507,7 +520,7 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
         <button type="button" class="btn">LINEで友だち追加</button>
       </div>
 
-      <div class="step">
+      <div class="step wide">
         <h3>直近のイベント</h3>
         <p>親子で参加できるイベントを優先してお知らせします。</p>
         <ul class="events">
@@ -515,6 +528,7 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
           <li><span class="date">[月/日]</span>[イベント名]</li>
           <li><span class="date">[月/日]</span>[イベント名]</li>
         </ul>
+      </div>
       </div>
     </div>
   </section>
