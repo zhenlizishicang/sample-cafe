@@ -45,7 +45,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
   /* ミモザの模様(白い部分は背景色にとけ込む) */
-  background:var(--page-bg) url("images/bg-mimosa-light.jpg") repeat 0 0 / 1100px auto;
+  background:var(--page-bg) url("images/bg-mimosa-light.jpg") repeat 0 0 / 520px auto;
   background-blend-mode:multiply;
   color:var(--ink);
   font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
@@ -53,6 +53,7 @@ body{
   line-height:1.8;
   padding-bottom:84px; /* 画面下のボタンと重ならないように */
 }
+@media (min-width:640px){ body{background-size:1100px auto} }   /* スマホは模様を小さく */
 img,svg{max-width:100%}
 a{color:var(--green-text)}
 h1,h2,h3,p,ul,dl,dd{margin:0}
@@ -118,7 +119,7 @@ ruby rt{font-size:.4em;font-weight:700;letter-spacing:.05em}
 .hero h1 em{font-style:normal;color:var(--red-dark)}
 .hero-photo{aspect-ratio:16/10;clip-path:none}
 .hero-photo{clip-path:none!important}
-.mimosa-band{position:absolute;left:0;right:0;margin:0 auto;top:100%;width:min(100%,1400px);aspect-ratio:1200/330;transform:translateY(calc(-50% - 22px));z-index:1;pointer-events:none;background:url("images/mimosa-band6.svg") no-repeat center / 100% 100%}
+.mimosa-band{position:absolute;left:0;right:0;margin:0 auto;top:100%;width:min(100%,1400px);aspect-ratio:1200/330;transform:translateY(calc(-50% - 22px));z-index:1;pointer-events:none;background:url("images/mimosa-band7.svg") no-repeat center / 100% 100%}
 @media (min-width:640px){
   .mimosa-band{transform:translateY(calc(-50% + 40px))}   /* 写真の下辺に少し重ねる */
 }
