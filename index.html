@@ -197,7 +197,8 @@ ruby rt{font-size:.4em;font-weight:700;letter-spacing:.05em}
 .events .date{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;font-size:12px;border-radius:12px;padding:0 10px;margin-right:6px}
 
 /* ===== セクションごとの実線の枠 ===== */
-#safe,#inside,#menu,#access,#next{padding-top:20px}
+#safe,#inside,#menu,#access,#next{padding-top:56px}   /* セクションの間をあけて、背景の模様が見えるように */
+@media (min-width:700px){ #safe,#inside,#menu,#access,#next{padding-top:80px} }
 #safe .wrap,#inside .wrap,#menu .wrap,#access .wrap,#next .wrap{
   width:calc(100% - 32px);max-width:1090px;padding:32px 24px 32px;border:2px solid var(--blue-icon);border-radius:28px;
 }
@@ -211,6 +212,9 @@ ruby rt{font-size:.4em;font-weight:700;letter-spacing:.05em}
 /* 白い枠の中:中のカードは細い線で区切る */
 #menu .menu-block:not(.kids),#access .access,#next .step{border:0;background:var(--green-bg)}
 #next .events li{background:var(--white)}
+/* セクション・カード・枠線は全体の背景色と同じ色(キッズメニューと電話ボタンは除く) */
+#safe .wrap,#inside .wrap,#menu .wrap,#access .wrap,#next .wrap{background:var(--page-bg);border-color:var(--page-bg)}
+#safe .card,#safe .card.kids,#menu .menu-block:not(.kids),#access .access,#next .step,#next .events li{background:var(--page-bg);border-color:var(--page-bg)}
 
 /* ===== フッター ===== */
 footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var(--ink-sub);background:var(--green-soft);border-radius:28px 28px 0 0}
@@ -284,11 +288,11 @@ footer{margin-top:40px;padding:28px 0;text-align:center;font-size:12px;color:var
   .logo{justify-self:start;margin-left:-12px;padding:0 12px;background:var(--page-bg);border-radius:32px}
   .nav{justify-self:center;width:auto;margin:0;padding:0 24px;min-height:80px;gap:8px;align-items:center;justify-content:center;overflow:visible;background:var(--white);border-radius:64px}
   .nav a{padding:0 10px}
-  .header-actions{justify-self:end;display:flex;gap:0;align-items:center}
+  .header-actions{justify-self:end;display:flex;gap:16px;align-items:center}
   .header-actions .btn{min-height:72px;padding:0 20px;font-size:18px;line-height:1.25;white-space:nowrap;text-align:center}
-  .header-actions .btn.red{border-radius:36px 0 0 36px}
-  .header-actions .btn:not(.red){border-radius:0 36px 36px 0;border-left-width:0;position:relative}
-  .header-actions .btn:not(.red)::after{content:"";position:absolute;inset:6px;border:2px solid #6F4E37;border-radius:30px;pointer-events:none}
+  .header-actions .btn.red{border-radius:36px}
+  .header-actions .btn:not(.red){border-radius:36px;background:var(--white);border-color:var(--white);color:#1A78C2;position:relative}
+  .header-actions .btn:not(.red)::after{content:"";position:absolute;inset:6px;border:2px solid #1A78C2;border-radius:30px;pointer-events:none}
 }
 @media (max-width:389px){
   .logo{font-size:30px}
